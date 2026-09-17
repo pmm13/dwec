@@ -2,16 +2,16 @@
 const prompt = require("prompt-sync")();
 
 const INTENTOS = 3;
-const VALOR_MAXIMO = 3;
+const VALOR_MAXIMO = 101;
 
-let num_adivinar = Math.floor (Math.random() * (VALOR_MAXIMO + 1));
+let num_adivinar = Number(Math.floor (Math.random() * (VALOR_MAXIMO + 1)));
 
 
 let encontrado = false;
 
 for(let i = 0; i < INTENTOS & !encontrado; i++){
     
-    const num_introducido = prompt('Introduce un número: ');
+    const num_introducido = Number (prompt('Introduce un número: '));
     if(num_introducido == num_adivinar){
         console.log("¡Enhorabuena, has encontrado el número!");
         encontrado = true;
