@@ -14,9 +14,9 @@ for(let i = 0; i < 10; i++){
     numeros.push( Number (Math.floor(Math.random() * 21)));
 }
     
-for(let i = 0; i < 10; i++){
+/* for(let i = 0; i < 10; i++){
     console.log(i + ": " + numeros[i]);
-}
+} */
 
 for(let i = 0; i < 5; i++){
     const num = Number(prompt("Introduce un número: "));
@@ -24,7 +24,7 @@ for(let i = 0; i < 5; i++){
 }
 
 for(let i = 0; i < 5; i++){
-    console.log(respuesta[i]);
+    //console.log(respuesta[i]);
     if(numeros.includes(respuesta[i])){
         numero_aciertos ++;
     }

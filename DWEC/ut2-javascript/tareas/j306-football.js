@@ -18,13 +18,15 @@ let cadena_llena = true;
 
 const equipo = new Map();
 
-do {    
-    nombre = String (prompt("Introduce el nombre del jugador: "));
+do {     
+
     dorsal = Number (prompt("Introduce el dorsal del jugador: "));
+    nombre = String (prompt("Introduce el nombre del jugador: "));   
 
     if (nombre == ""){
         cadena_llena = false;
     }
+    
     else{
         equipo.set(dorsal, nombre);
     }
@@ -33,13 +35,14 @@ do {
 let cadena = true;
 do{
     
-    dorsal = String (prompt("Introduce el nombre del jugadora buscar: "));
+    dorsal = Number (prompt("Introduce el dorsal del jugador a buscar: "));
     equipo.has(dorsal);
 
-    if (nombre == ""){
+    if (dorsal == 0){
         cadena = false;
     }
     else{
-        // mostrar el jugador
+       let jugador = String (equipo.get(dorsal));
+       console.log(`El jugador de dorsal ${dorsal} y de nombre ${jugador}` );
     }
 } while(cadena);
