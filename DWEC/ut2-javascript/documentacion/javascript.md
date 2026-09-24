@@ -19,7 +19,7 @@ Permite almacenar una colección de datos a los que permite acceder de forma ale
 
 ## Set 
 
-## Métodos 
+### Métodos 
 
 
 ## Map 

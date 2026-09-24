@@ -11,6 +11,10 @@
 
     let lista = [];
 
+    // Pedimos cadenas por teclado hasta que se introduzca una cadena vacía
+    // Introducimos las cadenas en una array
+    // Si está añadida la cadena lo notificamos al usuario
+
     do {
         let elemento = String (prompt("Introduce un objeto a la lista: "));   
         
@@ -27,11 +31,13 @@
         }
 
     } while(cadena_llena);
+ 
+
+// Ordenamos la lista y la mostramos por pantalla
 
 lista.sort();
-const iterator = lista.values();
 
 console.log("Objetos de la lista");
-for (const i of iterator) {
-  console.log(i);
+for (let i = 0; i < lista.length; i++){
+    console.log(lista[i]);
 }
