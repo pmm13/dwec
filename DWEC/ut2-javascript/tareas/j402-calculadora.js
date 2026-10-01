@@ -15,7 +15,8 @@
     Tendrá una operación que permitirá cargar el valor en memoria en la pantalla. R
     Tendrá una operación para poner a 0 tanto la pantalla como la memoria.
 
-    Será necesario también que exista un programa de prueba que realize al menos una vez cada una de las operaciones. 
+    Será necesario también que exista un programa de prueba que realize al menos
+    una vez cada una de las operaciones. 
 */
 "use strict";
 const prompt = require('prompt-sync')();
@@ -29,39 +30,47 @@ function menu (){
     console.log(pantalla);
 
     do{
-        let op1 = Number(prompt(""));
+        let op1 = prompt("");
         operador = prompt();
-        console.log("operador: " + operador);
-        if (operador.includes("+ - * ^ / %")){
-            console.log("Entra dos operandos");
-            let op2 = Number(prompt(""));
-            pantalla = operacionDosOperando(op1, op2, operador);
+        if(op1 == "M"){
+            memoria = pantalla;
+        }
+        else if( op1 == "R"){
+            pantalla = memoria;
             console.log(pantalla);
         }
-        else if (operador.includes("! M C") ){
-            console.log("Entra en !RC");
-            pantalla = operacionDosOperando(op1, operador);
-        }
-         
-        else if (operador.includes("R")){
-            console.log("Entra en r");
+        else if( op1 == "C"){
             pantalla = memoria;
+            console.log(pantalla);
         }
-        else{
-            console.log("Entra en el else");
+        else{   
+            console.log("op1: " + op1);
+            if (operador == "+" || operador == "-" || operador == "*"
+            || operador == "+" || operador == "%" || operador== "^"){
+                let op2 = Number(prompt(""));
+                pantalla = operacionDosOperando(Number(op1), op2, operador);
+                console.log(pantalla);
+            }
+            else if (operador == "!"){
+                pantalla = Math.factorial(op1);
+                console.log(pantalla);
+            }
+            else if (operador != ""){
+                console.log("Operador incorrecto");
+            }
         }
 
     }while(operador != "");
 }
 
-function operacionOperando(operando, operador){
+function operacionOperando(op1){
     let resultado = 0;
     switch(operador){    
-        case '!':
-            resultado =  Math.factorial(operando);
+        case 'R':
+            
             break;
         case 'M':
-            resultado = operando;
+            
             break;
         // Borra la pantalla
         case 'C':
@@ -93,6 +102,6 @@ function operacionDosOperando(operando1, operando2, operador){
             resultado =  operando1 ** operando2;
             break;
     }
-    return operacion;
+    return resultado;
 }
 
