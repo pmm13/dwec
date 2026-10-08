@@ -30,7 +30,7 @@ function menu (){
     console.log(pantalla);
 
     do{
-        let op1 = prompt("");
+        let op1 = pantalla; //prompt("");
         operador = prompt();
         if(op1 == "M"){
             memoria = pantalla;
