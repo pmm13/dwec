@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <input type="text" value="hola">
+    <input type="text" value="hoadsfla">
+    <input type="text" value="123">
+</body>
+    <script>
+        $('input')
+        .val('jquery') // Asigna a todos los input el valor
+        .css('background-color', 'red') // Modifica el color
+        .on('click', (event) =>{
+            $(event.target).css('background-color', 'green'); // Al clicar en el input se vuelve verde
+        });
+        /*  Mismo resultado que:        
+        $('input').val('jquery').css('background-color', 'red'); */
+
+        // En doc 
+        const campos = document.querySelectorAll('input');
+        campos.forEach(e => {
+            e.value = 'jquery';
+            e.style.backgroundColor = "red";
+        });
+
+    </script>
+</html>
