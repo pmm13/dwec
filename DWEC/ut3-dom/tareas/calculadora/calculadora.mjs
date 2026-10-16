@@ -1,50 +1,104 @@
-"use strict";
 // ----------------------------------------
-// Variables
+// Variables de la calculadora
 // ----------------------------------------
 let acumulador = 0;
-
+let operacionActual = "";
+let teclas = document.querySelectorAll("button");
 
 // ----------------------------------------
 // Inicialización
 // ----------------------------------------
 window.addEventListener("load", () => {
-    const numeros = document.querySelectorAll(".gris");
-    const numero0 = document.querySelector(".span-2");
-    
-    // Números es una lista de los numeros desde 9 a 1
-    numeros.forEach(element => {
-        element.addEventListener("click", mostrar);
-    });
-    
-    // Numero 0
-    numero0.addEventListener("click", mostrar);
-
-    const operadores = document.querySelectorAll(".naranja");
-    
-    // operadores extras
-    const extras = document.querySelectorAll(".negro"); 
-
-    operadores.forEach(element => {
-        element.addEventListener("click", mostrar);
+    teclas.forEach(element => {
+        element.addEventListener("click", onPulsado);
     });
 
-    extras.forEach(element => {
-        element.addEventListener("click", mostrar);
-    });
 });
 
 // ----------------------------------------
 // Gestor de Eventos
 // ----------------------------------------
 
-function mostrar (evento){
-    const event = evento.target;
-    let op1 = 0;
+function onPulsado (evento){
+    const event = evento.target.innerText;
 
     const pantalla = document.getElementById("input");
     
-    // Para añadir al acumulador = acumulador * 10 + event.target
+    if(!("ACS+-/x=%,").includes(event)){ // Se puede usar expresiones regulares
+        pantalla.value += event;
+    }
+    else if (event == "+" && !operacionActual){
+        acumulador = Number(pantalla.value);
+        pantalla.value = 0;
+        operacionActual = event;
+    }
+    else if (event == "-" && !operacionActual){
+        acumulador = Number(pantalla.value);
+        pantalla.value = 0;
+        operacionActual = event;
+    }
+    else if (event == "x" && !operacionActual){
+        acumulador = Number(pantalla.value);
+        pantalla.value = 0;
+        operacionActual = event;
+    }
+    else if (event == "/" && !operacionActual){
+        acumulador = Number(pantalla.value);
+        pantalla.value = 0;
+        operacionActual = event;
+    }
+    else if (event == "/" && !operacionActual){
+        acumulador = Number(pantalla.value);
+        pantalla.value = 0;
+        operacionActual = event;
+    }
+
+    else if(event == "="){
+        switch(operacionActual){
+            case "+":
+                acumulador += Number(pantalla.value);
+                pantalla.value = acumulador;
+                operacionActual = null;
+                break;   
+            case "-":
+                acumulador -= Number(pantalla.value);
+                pantalla.value = acumulador;
+                operacionActual = null;
+                break;   
+            case "x":
+                acumulador *= Number(pantalla.value);
+                pantalla.value = acumulador;
+                operacionActual = null;
+                break;
+            case "/":
+                acumulador /= Number(pantalla.value);
+                pantalla.value = acumulador;
+                operacionActual = null;
+                break;
+
+        }    
+    }
+        
+        /*
+            case "AC":
+                acumulador = 0;
+                pantalla.value = acumulador; 
+                break;
+            case "S":
+                acumulador *= -1;
+                pantalla.value = acumulador; 
+                break;   
+            /* case ",":
+                acumulador += ".";
+                acumulador = parseFloat(acumulador);
+                pantalla.value = acumulador;
+                break;    
+            case "+":
+                acumulador = Number(pantalla.value);
+                pantalla.value = 0;
+                operacionActual = event;
+                break;      
+        } */
 }
 
 
