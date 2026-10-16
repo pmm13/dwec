@@ -25,8 +25,9 @@ function onPulsado (evento){
     const pantalla = document.getElementById("input");
     
     if(!("ACS+-/x=%,").includes(event)){ // Se puede usar expresiones regulares
-        pantalla.value += event;
+        pantalla.value += Number(event);
     }
+    // Operaciones de minimo dos operadores
     else if (event == "+" && !operacionActual){
         acumulador = Number(pantalla.value);
         pantalla.value = 0;
@@ -47,10 +48,25 @@ function onPulsado (evento){
         pantalla.value = 0;
         operacionActual = event;
     }
-    else if (event == "/" && !operacionActual){
+    else if (event == "%" && !operacionActual){
         acumulador = Number(pantalla.value);
         pantalla.value = 0;
         operacionActual = event;
+    }
+
+    // Operaciones de un solo operador
+    else if (event == "AC" && !operacionActual){
+        acumulador = 0;
+        pantalla.value = acumulador;
+    }
+    else if (event == "S" && !operacionActual){
+        acumulador = Number(pantalla.value);
+        acumulador *= -1;
+        pantalla.value = acumulador;
+    }
+    else if (event == "," && !operacionActual){
+        acumulador = pantalla.value +  "." ;
+        pantalla.value = acumulador;
     }
 
     else if(event == "="){
@@ -75,30 +91,13 @@ function onPulsado (evento){
                 pantalla.value = acumulador;
                 operacionActual = null;
                 break;
-
+            case "%":
+                acumulador %= Number(pantalla.value);
+                pantalla.value = acumulador;
+                operacionActual = null;
+                break;
         }    
     }
-        
-        /*
-            case "AC":
-                acumulador = 0;
-                pantalla.value = acumulador; 
-                break;
-            case "S":
-                acumulador *= -1;
-                pantalla.value = acumulador; 
-                break;   
-            /* case ",":
-                acumulador += ".";
-                acumulador = parseFloat(acumulador);
-                pantalla.value = acumulador;
-                break;    
-            case "+":
-                acumulador = Number(pantalla.value);
-                pantalla.value = 0;
-                operacionActual = event;
-                break;      
-        } */
 }
 
 
