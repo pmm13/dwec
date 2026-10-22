@@ -24,7 +24,7 @@ function onPulsado (evento){
 
     const pantalla = document.getElementById("input");
     
-    if(!("ACS+-/x=%,").includes(event)){ // Se puede usar expresiones regulares
+    if(!("ACS+-/x=%,").includes(event)){ // Se pueden usar expresiones regulares
         pantalla.value += Number(event);
     }
     // Operaciones de minimo dos operadores
@@ -99,11 +99,6 @@ function onPulsado (evento){
         }    
     }
 }
-
-
-// ----------------------------------------
-// Funciones
-// ----------------------------------------
 
 
 
