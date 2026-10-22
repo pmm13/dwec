@@ -9,6 +9,7 @@ let teclas = document.querySelectorAll("button");
 // Inicialización
 // ----------------------------------------
 window.addEventListener("load", () => {
+    
     teclas.forEach(element => {
         element.addEventListener("click", onPulsado);
     });

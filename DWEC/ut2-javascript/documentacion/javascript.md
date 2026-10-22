@@ -14,8 +14,8 @@ Permite almacenar una colección de datos a los que permite acceder de forma ale
 | sort | Ordenar el array | -- | -- |
 | find  | Buscar un elemento que cumplen la condición|
 | includes | Comprobar si contiene un elemento |
-| length  | Conocer el tamanño del array | -- | -- |
-| filter  |  todos los elemento que cumplen la condición|
+| length  | Conocer el tamanño del array | array.length | tamaño del array |
+| filter  |  Todos los elemento que cumplen la condición|
 
 ## Set 
 
