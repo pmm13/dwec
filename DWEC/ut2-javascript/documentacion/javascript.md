@@ -21,11 +21,24 @@ Permite almacenar una colección de datos a los que permite acceder de forma ale
 
 ### Métodos 
 
+| Método | Descripción | Entrada | Salida |
+| ------ | ----------- | ----------- | ----------- |
+|let set = new Set()| Inicia un set vacio| -- | -- |
+|set.add("valor")| Inserta un valor en el set| -- | -- |
+|let set = new Set(['a','b','c']) | Inicia un set con valores| -- | -- |
+| let set = new Set(array)  | Convierte un array en set, quitando duplicados| -- | -- |
+| -- | Convierte un array en set, quitando duplicados| let set = new Set(array) | -- |
+| set.forEach( function( valor ) { //Codigo }) | Comprueba si existe una clave | -- | -- |
+### Métodos 
 
 ## Map 
 
-### Métodos
-
-## String 
-
-### Métodos
+| Método | Descripción | Entrada | Salida |
+| ------ | ----------- | ----------- | ----------- |
+| let set = new Map() | Inicia un map vacio| -- | -- |
+| map.set("clave", "valor") | Inserta en un map| -- | -- |
+| map.size | Devuelve el tamaño| -- | int |
+| map.delete("clave") | Borra el map | -- | -- |
+| map.clear | Borra el contenido del map | -- | -- |
+| map.has("clave") | Comprueba si existe una clave | -- | -- |
+| map.forEach( function(clave, valor) { //Codigo }) | Comprueba si existe una clave | -- | -- |

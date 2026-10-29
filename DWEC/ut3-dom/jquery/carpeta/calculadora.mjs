@@ -9,7 +9,7 @@ const teclasObj = $("button"); // Devuelve como objeto
 // Inicialización
 // ----------------------------------------
 $(document).ready(function() {
-    $("button").on("click", onPulsado);
+    // $("button").on("click", onPulsado);
     // teclas.forEach(element => {
     //     console.log(element.val);
     // });
