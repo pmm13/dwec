@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="validacion.mjs" type="module"></script>
+    <script src="formulario.mjs" type="module"></script>
+</head>
+<body>
+    <form action="" id="formulario">
+
+        <label >Nombre </label>
+        <input type="text" id="nombre" name="nombre">
+        <span id="error" aria-live="polite"></span><br>
+        <!-- 
+        <label >Apellidos </label>
+        <input type="text" id="apellidos" name="apellidos"> <span></span>
+        <span id="error" aria-live="polite"></span><br> -->
+
+        <label >Email </label>
+        <input type="email" id="nombre" name="email" class="val-email" validaciones="asdf" data-validaciones="email,nombre">
+        <span id="error" aria-live="polite"></span><br>
+
+        <button>Submit</button>
+    </form>
+</body>
+</html>

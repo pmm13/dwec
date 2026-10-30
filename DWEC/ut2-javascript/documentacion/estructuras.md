@@ -27,11 +27,13 @@ Permite almacenar una colección de datos a los que permite acceder de forma ale
 |set.add("valor")| Inserta un valor en el set| -- | -- |
 |let set = new Set(['a','b','c']) | Inicia un set con valores| -- | -- |
 | let set = new Set(array)  | Convierte un array en set, quitando duplicados| -- | -- |
-| -- | Convierte un array en set, quitando duplicados| let set = new Set(array) | -- |
+| let set = new Set(array) | Convierte un array en set, quitando duplicados| -- | -- |
 | set.forEach( function( valor ) { //Codigo }) | Comprueba si existe una clave | -- | -- |
-### Métodos 
+
 
 ## Map 
+
+### Métodos 
 
 | Método | Descripción | Entrada | Salida |
 | ------ | ----------- | ----------- | ----------- |
