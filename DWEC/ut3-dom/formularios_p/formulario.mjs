@@ -8,7 +8,9 @@ import * as V from "./validacion.mjs";
 // -----------------------------------------------------------------------------
 // Referencias al dom
 // -----------------------------------------------------------------------------
-const formulario = document.getElementById("formulario");
+const ELEM_FORMULARIO = document.getElementById("formulario");
+const ELE_AYUDA = document.getElementById("ayuda");
+
 
 
 // -----------------------------------------------------------------------------
@@ -17,26 +19,29 @@ const formulario = document.getElementById("formulario");
 window.addEventListener("load", () =>{
     V.incializarFormulario(
         // formulario en validacion.mjs
-        formulario,
+        ELEM_FORMULARIO,
         // Validaciones en validacion.mjs
         {
             nombre:{
-                elem: document.getElementById("nombre"),
+                // Lista de funciones
                 sinc: [
-                    V.validacion_campos.val_email, 
-                    V.validacion_campos.val_nombre
+                    V.validacion_campos.val_nombre,
+                    V.validacion_campos.val_email
+                    // Reto, validacion que recibe la longitud maxima como argumento
                 ],
                 async: [],
-                error: V.error // código para realizar la validacion
+                tooltip: "Introduce un nombre mayor de 4 dígitos"
+                //error: V.error // código para realizar la validacion
             },
             email:{
-                elem: document.getElementById("email"),
                 sinc: [
                     V.validacion_campos.val_email
                 ],
                 async: [],
-                error: V.error
+                tooltip: "Introduce una dirección de correo"
+                //error: V.error
             },
-        }
+        },
+        ELE_AYUDA
     );
 });
