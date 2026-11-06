@@ -3,26 +3,24 @@
 // ----------------------------------------
 const acumulador = 0;
 const operacionActual = "";
-const teclas = $("button"); // Devuelve como objeto
+const pantalla = 0;
 
 // ----------------------------------------
 // Inicialización
 // ----------------------------------------
 $(document).ready(function() {
-    // $("button").on("click", onPulsado);
-    // teclas.forEach(element => {
-    //     console.log(element.val);
-    // });
+    
+    $("button:gt(2)").on("click", onPulsado);
+    // const teclas = $("button"); // Devuelve como objeto
     // for (let i = 3; i < teclas.length; i++){
-    //     //$(teclas[i]).on("click", onPulsado);
-    //     console.log((teclas[i]));    
+    //     $(teclas[i]).on("click", onPulsado);
+    //     // console.log((teclas[i]));    
     // }
-    // $("button").each(element => {
+    // $("button").each(index, element => {
     //     $(element).on("click", onPulsado);
     // });
-    teclas.click(function(){
-        $("button").click(onPulsado);
-    });
+    // elementos.addEventListener("click",onPulsado);
+    
 });
 
 // ----------------------------------------
@@ -33,12 +31,13 @@ $(document).ready(function() {
  * @param {*} evento 
  */
 
-function onPulsado(evento){   
+export function onPulsado(){   
+    //console.log(evento.target.textContent);
+    let tecla = $(this).text();    
+    let pantalla = $("input").text();
+    pantalla = tecla;
+   /*  const pantalla = $("input").text;
 
-
-/* 
-    const pantalla = $("input");
-
-    pantalla = event.val();
-    console.log(pantalla.val()); */
+    pantalla = evento.text;
+    console.log(pantalla.text); */
 }
